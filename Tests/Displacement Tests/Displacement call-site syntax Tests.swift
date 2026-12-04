@@ -1,4 +1,5 @@
 import Displacement
+import Ordinal
 import Testing
 
 enum `Displacement call-site syntax Tests` {}
@@ -45,11 +46,12 @@ extension `Displacement call-site syntax Tests` {
             #expect(value[7] == 8.0)
         }
 
-        @Test func `Any binary integer selects a component`() {
+        @Test func `An ordinal selects a component`() {
             let value = Displacement<8, Double>([1, 2, 3, 4, 5, 6, 7, 8])
+            let position = Ordinal(UInt(5))
 
-            #expect(value[UInt8(5)] == 6.0)
-            #expect(value[Int32(7)] == 8.0)
+            #expect(value[position] == 6.0)
+            #expect(value[.zero] == 1.0)
         }
 
         @Test func `Repeated components do not require exposing the storage constructor`() {

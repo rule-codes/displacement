@@ -1,3 +1,4 @@
+public import Ordinal
 public import Vector
 
 public struct Displacement<let N: Int, Scalar> {
@@ -8,7 +9,7 @@ public struct Displacement<let N: Int, Scalar> {
 
 extension Displacement {
     /// The component at `index`, which must lie in `0..<N`.
-    public subscript<Position: BinaryInteger>(index: Position) -> Scalar { components[Int(index)] }
+    public subscript(index: Ordinal) -> Scalar { components.components[index] }
 }
 
 extension Displacement: Equatable where Scalar: Equatable {}
