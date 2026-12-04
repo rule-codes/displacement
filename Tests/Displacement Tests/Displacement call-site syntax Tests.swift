@@ -45,6 +45,13 @@ extension `Displacement call-site syntax Tests` {
             #expect(value[7] == 8.0)
         }
 
+        @Test func `Any binary integer selects a component`() {
+            let value = Displacement<8, Double>([1, 2, 3, 4, 5, 6, 7, 8])
+
+            #expect(value[UInt8(5)] == 6.0)
+            #expect(value[Int32(7)] == 8.0)
+        }
+
         @Test func `Repeated components do not require exposing the storage constructor`() {
             let value = Displacement<8, Double>(repeating: 2)
 

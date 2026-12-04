@@ -7,7 +7,8 @@ public struct Displacement<let N: Int, Scalar> {
 }
 
 extension Displacement {
-    public subscript(index: Int) -> Scalar { components[index] }
+    /// The component at `index`, which must lie in `0..<N`.
+    public subscript<Position: BinaryInteger>(index: Position) -> Scalar { components[Int(index)] }
 }
 
 extension Displacement: Equatable where Scalar: Equatable {}

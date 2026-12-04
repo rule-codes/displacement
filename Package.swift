@@ -5,20 +5,11 @@ let package = Package(
     name: "displacement",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [.library(name: "Displacement", targets: ["Displacement"])],
-    traits: [
-        .trait(name: "Tagged", description: "Tagged integration")
-    ],
-    dependencies: [
-        .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
-        .package(url: "https://github.com/rule-codes/vector", branch: "main"),
-    ],
+    dependencies: [.package(url: "https://github.com/rule-codes/vector", branch: "main")],
     targets: [
         .target(
             name: "Displacement",
-            dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Vector", package: "vector"),
-            ]
+            dependencies: [.product(name: "Vector", package: "vector")]
         ),
         .testTarget(
             name: "Displacement Tests",
