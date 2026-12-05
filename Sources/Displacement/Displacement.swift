@@ -8,8 +8,8 @@ public struct Displacement<let N: Int, Scalar> {
 }
 
 extension Displacement {
-    /// The component at `index`, which must lie in `0..<N`.
-    public subscript(index: Ordinal) -> Scalar { components.components[index] }
+    /// The component at `position`, which must lie in `0..<N`.
+    public subscript(position: Ordinal) -> Scalar { components.components[position] }
 }
 
 extension Displacement: Equatable where Scalar: Equatable {}
