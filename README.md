@@ -1,6 +1,6 @@
 # displacement
 
-Use this package when a value says how far and in which direction to move, the difference between two positions, not a position itself. Start from `Displacement<N, Scalar>`, which wraps the `Vector<N, Scalar>` it re-exports with no change in representation. For a position, use the Point type from swift-point. For components with no positional meaning, use `Vector<N, Scalar>` directly. For a transformation that moves things by a displacement, use the Translation type from swift-translation.
+Use this package when a value says how far and in which direction to move, the difference between two positions, not a position itself. Start from `Displacement<N, Scalar>`, which wraps the `Vector<N, Scalar>` it re-exports with no change in representation. For a position, use the Point type from point. For components with no positional meaning, use `Vector<N, Scalar>` directly. For a transformation that moves things by a displacement, use the Translation type from translation.
 
 ## Laws
 
