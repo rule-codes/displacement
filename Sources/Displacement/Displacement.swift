@@ -8,7 +8,6 @@ public struct Displacement<let N: Int, Scalar> {
 }
 
 extension Displacement {
-    /// The component at `position`, which must lie in `0..<N`.
     public subscript(position: Ordinal) -> Scalar { components.components[position] }
 }
 
